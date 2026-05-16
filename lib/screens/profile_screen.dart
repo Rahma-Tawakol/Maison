@@ -15,7 +15,7 @@ class ProfileScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header
+              // --- HEADER ---
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.lg,
@@ -28,7 +28,7 @@ class ProfileScreen extends StatelessWidget {
 
               const SizedBox(height: AppSpacing.lg),
 
-              // User Card
+              // --- USER PROFILE CARD ---
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: Container(
@@ -39,11 +39,11 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      // Avatar
+                      // User Avatar.
                       Container(
                         width: 64,
                         height: 64,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           color: AppColors.secondary,
                           shape: BoxShape.circle,
                         ),
@@ -84,15 +84,15 @@ class ProfileScreen extends StatelessWidget {
 
               const SizedBox(height: AppSpacing.xl),
 
-              // Stats Row
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+              // --- STATISTICS ROW ---
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: Row(
                   children: [
                     _StatCard(label: 'Orders', value: '12'),
-                    const SizedBox(width: AppSpacing.md),
+                    SizedBox(width: AppSpacing.md),
                     _StatCard(label: 'Wishlist', value: '3'),
-                    const SizedBox(width: AppSpacing.md),
+                    SizedBox(width: AppSpacing.md),
                     _StatCard(label: 'Reviews', value: '5'),
                   ],
                 ),
@@ -100,42 +100,45 @@ class ProfileScreen extends StatelessWidget {
 
               const SizedBox(height: AppSpacing.xl),
 
-              // Menu Items
-              _SectionTitle('Account'),
-              _MenuItem(
+              // --- MENU SECTIONS ---
+              const _SectionTitle('Account'),
+              const _MenuItem(
                   icon: Icons.person_outline_rounded, label: 'Edit Profile'),
-              _MenuItem(
+              const _MenuItem(
                   icon: Icons.location_on_outlined, label: 'Saved Addresses'),
-              _MenuItem(
+              const _MenuItem(
                   icon: Icons.credit_card_outlined, label: 'Payment Methods'),
 
               const SizedBox(height: AppSpacing.lg),
 
-              _SectionTitle('Orders'),
-              _MenuItem(
+              const _SectionTitle('Orders'),
+              const _MenuItem(
                   icon: Icons.receipt_long_outlined, label: 'Order History'),
-              _MenuItem(
+              const _MenuItem(
                   icon: Icons.local_shipping_outlined, label: 'Track Order'),
-              _MenuItem(
+              const _MenuItem(
                   icon: Icons.assignment_return_outlined,
                   label: 'Returns & Refunds'),
 
               const SizedBox(height: AppSpacing.lg),
 
-              _SectionTitle('Support'),
-              _MenuItem(icon: Icons.help_outline_rounded, label: 'Help Centre'),
-              _MenuItem(
+              const _SectionTitle('Support'),
+              const _MenuItem(
+                  icon: Icons.help_outline_rounded, label: 'Help Centre'),
+              const _MenuItem(
                   icon: Icons.chat_bubble_outline_rounded, label: 'Contact Us'),
-              _MenuItem(
+              const _MenuItem(
                   icon: Icons.star_outline_rounded, label: 'Rate the App'),
 
               const SizedBox(height: AppSpacing.lg),
 
-              // Sign out
+              // Sign out action button.
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    // Logic for signing out.
+                  },
                   child: Container(
                     padding:
                         const EdgeInsets.symmetric(vertical: AppSpacing.md),
@@ -145,7 +148,7 @@ class ProfileScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(AppRadius.full),
                       border: Border.all(color: AppColors.divider),
                     ),
-                    child: Center(
+                    child: const Center(
                       child: Text('Sign Out', style: AppTextStyles.button),
                     ),
                   ),
@@ -161,7 +164,7 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-// Stat Card
+// Widget for displaying key metrics.
 class _StatCard extends StatelessWidget {
   final String label;
   final String value;
@@ -197,7 +200,7 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-// Section Title
+// Section header used in the profile list.
 class _SectionTitle extends StatelessWidget {
   final String title;
   const _SectionTitle(this.title);
@@ -219,7 +222,7 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-// Menu Item
+// List item.
 class _MenuItem extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -247,7 +250,9 @@ class _MenuItem extends StatelessWidget {
           size: 14,
           color: AppColors.textHint,
         ),
-        onTap: () {},
+        onTap: () {
+          // Navigate to respective sub-page.
+        },
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
           vertical: AppSpacing.xs,

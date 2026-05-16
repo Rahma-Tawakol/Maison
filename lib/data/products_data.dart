@@ -1,5 +1,6 @@
 import '../models/product.dart';
 
+/// A catalog of furniture products used in the application.
 final List<Product> sampleProducts = [
   Product(
     id: '1',
@@ -13,7 +14,7 @@ final List<Product> sampleProducts = [
     isFavorite: false,
     variants: [
       ProductVariant(
-        colorHex: '#3033ad',
+        colorValue: 0xFF3033ad,
         colorName: 'Blueberry Pie',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_FUR2602_UbiArmchair_BlueberryPie-1.png?format=webp&v=1751453109&width=400400w',
@@ -23,7 +24,7 @@ final List<Product> sampleProducts = [
         ],
       ),
       ProductVariant(
-        colorHex: '#d1c09d',
+        colorValue: 0xFFd1c09d,
         colorName: 'Classic Beige',
         images: [
           'https://noo.ma/cdn/shop/products/nooma_FUR2601_UbiArmchair_ClassicBeigeWool-1_21d5aaa8-5f94-411a-89ea-325b66ca6592.png?format=webp&v=1699539189&width=400400w',
@@ -46,7 +47,7 @@ final List<Product> sampleProducts = [
     isFavorite: true,
     variants: [
       ProductVariant(
-        colorHex: '#97abc9',
+        colorValue: 0xFF97abc9,
         colorName: 'Frosty Blue',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_MekoDiningTable_FrostyBlue_AuburnRed-1.png?format=webp&v=1741702219&width=400400w',
@@ -55,7 +56,7 @@ final List<Product> sampleProducts = [
         ],
       ),
       ProductVariant(
-        colorHex: '#8f3c33',
+        colorValue: 0xFF8f3c33,
         colorName: 'Auburn Red',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_MekoDiningTable_AuburnRed-1.png?format=webp&v=1741702218&width=400400w',
@@ -77,7 +78,7 @@ final List<Product> sampleProducts = [
     isFavorite: false,
     variants: [
       ProductVariant(
-        colorHex: '#dbcfc3',
+        colorValue: 0xFFdbcfc3,
         colorName: 'Cloud Beige',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_FUR_FlomSofa_2seater_CloudBeige-1.png?format=webp&v=1688027083&width=400400w',
@@ -86,7 +87,7 @@ final List<Product> sampleProducts = [
         ],
       ),
       ProductVariant(
-        colorHex: '#535051',
+        colorValue: 0xFF535051,
         colorName: 'Fog Grey',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_FUR4047.2_FlomSofa_FogGrey-1-min.png?format=webp&v=1750962280&width=400400w',
@@ -107,7 +108,7 @@ final List<Product> sampleProducts = [
     isFavorite: false,
     variants: [
       ProductVariant(
-        colorHex: '#515327',
+        colorValue: 0xFF515327,
         colorName: 'Forest Green',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_ZamTableLamp_ForestGreen-1.png?format=webp&v=1754572031&width=400400w',
@@ -116,7 +117,7 @@ final List<Product> sampleProducts = [
         ],
       ),
       ProductVariant(
-        colorHex: '#b08d8f',
+        colorValue: 0xFFb08d8f,
         colorName: 'Pale Violet',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_ZamTableLamp_PaleViolet-1.png?format=webp&v=1754573225&width=400400w',
@@ -138,7 +139,7 @@ final List<Product> sampleProducts = [
     isFavorite: true,
     variants: [
       ProductVariant(
-        colorHex: '#3033ad',
+        colorValue: 0xFF3033ad,
         colorName: 'Blueberry Pie',
         images: [
           'https://noo.ma/cdn/shop/products/nooma_fur1423_teidishelving_blueberrypie-1.png?format=webp&v=1630587818&width=400400w',
@@ -147,7 +148,7 @@ final List<Product> sampleProducts = [
         ],
       ),
       ProductVariant(
-        colorHex: '#393939',
+        colorValue: 0xFF393939,
         colorName: 'Volcano Black',
         images: [
           'https://noo.ma/cdn/shop/products/nooma_fur1421_teidishelving_vulcanoblack-1.png?format=webp&v=1630587721&width=400400w',
@@ -169,7 +170,7 @@ final List<Product> sampleProducts = [
     isFavorite: false,
     variants: [
       ProductVariant(
-        colorHex: '#532a19',
+        colorValue: 0xFF532a19,
         colorName: 'Chocolate Brown',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_MumoBed_ChocolateBrownBoucle-1.png?format=webp&v=1773405750&width=400400w',
@@ -178,7 +179,7 @@ final List<Product> sampleProducts = [
         ],
       ),
       ProductVariant(
-        colorHex: '#596650',
+        colorValue: 0xFF596650,
         colorName: 'Thyme Green',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_MumoBed_ThymeGreenBoucle-1.png?format=webp&v=1773405857&width=400400w',
@@ -200,7 +201,7 @@ final List<Product> sampleProducts = [
     isFavorite: false,
     variants: [
       ProductVariant(
-        colorHex: '#E8E0D5',
+        colorValue: 0xFFE8E0D5,
         colorName: 'Volcano Black',
         images: [
           'https://noo.ma/cdn/shop/products/nooma_fur1081_andesidetable_vulcanoblack-1_72a3dcad-2449-406f-92e7-c12e7fce2518.png?format=webp&v=1749546038&width=400400w',
@@ -210,7 +211,7 @@ final List<Product> sampleProducts = [
         ],
       ),
       ProductVariant(
-        colorHex: '#97abc9',
+        colorValue: 0xFF97abc9,
         colorName: 'Frosty Blue',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_AndeSideTable_FrostyBlue-1_adc4153f-050d-4321-9504-d01dc67d1314.png?format=webp&v=1751456566&width=400400w',
@@ -220,7 +221,7 @@ final List<Product> sampleProducts = [
         ],
       ),
       ProductVariant(
-        colorHex: '#c97334',
+        colorValue: 0xFFc97334,
         colorName: 'Orange Peel',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_FUR1084_AndeSideTable_OrangePeel-1.png?format=webp&v=1751456190&width=400400w',
@@ -243,7 +244,7 @@ final List<Product> sampleProducts = [
     isFavorite: false,
     variants: [
       ProductVariant(
-        colorHex: '#e0d5c5',
+        colorValue: 0xFFe0d5c5,
         colorName: 'Almond Grey',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_FUR1033_MetMediaFurniture_AlmondGrey-1.png?format=webp&v=1751469590&width=400400w',
@@ -254,7 +255,7 @@ final List<Product> sampleProducts = [
         ],
       ),
       ProductVariant(
-        colorHex: '#8f230d',
+        colorValue: 0xFF8f230d,
         colorName: 'Terracotta Blush',
         images: [
           'https://noo.ma/cdn/shop/files/nooma_FUR1032_MetMediaFurniture_TerracottaBlush-2.png?format=webp&v=1750974452&width=400400w',
@@ -268,8 +269,11 @@ final List<Product> sampleProducts = [
   ),
 ];
 
+// Computes a unique list of categories from the product list.
+// Always includes 'All' as the first option for filtering.
 List<String> get allCategories {
   final cats = sampleProducts.map((p) => p.category).toSet().toList();
   cats.sort();
   return ['All', ...cats];
 }
+

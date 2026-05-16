@@ -8,7 +8,9 @@ import 'screens/favorites_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/splash_screen.dart';
+import 'widgets/cart_badge.dart';
 
+// Application entry point.
 void main() {
   runApp(const FurnitureApp());
 }
@@ -22,27 +24,26 @@ class FurnitureApp extends StatelessWidget {
       title: 'Maison',
       debugShowCheckedModeBanner: false,
 
-      // BouncingScrollPhysics gives smooth movement
+      // Custom scroll behavior for a smoother feel.
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         scrollbars: false,
         physics: const BouncingScrollPhysics(
           parent: AlwaysScrollableScrollPhysics(),
         ),
         dragDevices: {
-          PointerDeviceKind.touch,
           PointerDeviceKind.mouse,
           PointerDeviceKind.trackpad,
-          PointerDeviceKind.stylus,
         },
       ),
 
+      // Global application theme based on AppColors.
       theme: ThemeData(
         scaffoldBackgroundColor: AppColors.background,
         colorScheme: const ColorScheme.light(
           primary: AppColors.primary,
           secondary: AppColors.secondary,
         ),
-        // Hide scrollbars on desktop/web via theme
+        // Hide scrollbars.
         scrollbarTheme: const ScrollbarThemeData(
           thumbVisibility: WidgetStatePropertyAll(false),
           trackVisibility: WidgetStatePropertyAll(false),
@@ -51,13 +52,13 @@ class FurnitureApp extends StatelessWidget {
         fontFamily: 'Georgia',
       ),
 
-      // Start at SplashScreen, navigate to home when done
+      // The app starts with a Splash Screen.
       home: const SplashScreen(nextScreen: MainNavigation()),
     );
   }
 }
 
-// Main Navigation
+// A wrapper widget that manages the bottom navigation and screens.
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
 
@@ -66,11 +67,15 @@ class MainNavigation extends StatefulWidget {
 }
 
 class _MainNavigationState extends State<MainNavigation> {
+  // Current active tab index.
   int _currentIndex = 0;
+
+  // The central state manager for the app (cart, favorites, etc.).
   final AppState _appState = AppState();
 
   @override
   Widget build(BuildContext context) {
+    // AnimatedBuilder listens to changes in AppState and rebuilds only when needed.
     return AnimatedBuilder(
       animation: _appState,
       builder: (context, _) {
@@ -82,6 +87,7 @@ class _MainNavigationState extends State<MainNavigation> {
         ];
 
         return Scaffold(
+          // IndexedStack preserves the state of pages when switching tabs.
           body: IndexedStack(index: _currentIndex, children: pages),
           bottomNavigationBar: _buildBottomNav(),
         );
@@ -89,6 +95,7 @@ class _MainNavigationState extends State<MainNavigation> {
     );
   }
 
+  // Custom styled bottom navigation bar.
   Widget _buildBottomNav() {
     return Container(
       decoration: const BoxDecoration(
@@ -104,16 +111,16 @@ class _MainNavigationState extends State<MainNavigation> {
         backgroundColor: AppColors.navBackground,
         selectedItemColor: AppColors.navActive,
         unselectedItemColor: AppColors.navInactive,
-        // Icon size
         iconSize: 23,
-        // Label styles
+
+        // Typography for the navigation labels.
         selectedLabelStyle: const TextStyle(
           fontSize: 13,
-          fontWeight: FontWeight.w800, // bold when active
+          fontWeight: FontWeight.w800,
         ),
         unselectedLabelStyle: const TextStyle(
           fontSize: 12,
-          fontWeight: FontWeight.w500, // regular when inactive
+          fontWeight: FontWeight.w500,
         ),
 
         items: [
@@ -122,9 +129,10 @@ class _MainNavigationState extends State<MainNavigation> {
             activeIcon: Icon(Icons.home_rounded),
             label: 'Home',
           ),
+          // Uses the custom CartBadge widget to show the number of items in the cart.
           BottomNavigationBarItem(
-            icon: _cartIcon(false),
-            activeIcon: _cartIcon(true),
+            icon: CartBadge(count: _appState.cartCount, active: false),
+            activeIcon: CartBadge(count: _appState.cartCount, active: true),
             label: 'Cart',
           ),
           const BottomNavigationBarItem(
@@ -139,41 +147,6 @@ class _MainNavigationState extends State<MainNavigation> {
           ),
         ],
       ),
-    );
-  }
-
-  // Badge icon for cart
-  Widget _cartIcon(bool active) {
-    final count = _appState.cartCount;
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Icon(
-          active ? Icons.shopping_bag_rounded : Icons.shopping_bag_outlined,
-        ),
-        if (count > 0)
-          Positioned(
-            top: -6,
-            right: -8,
-            child: Container(
-              padding: const EdgeInsets.all(3),
-              decoration: const BoxDecoration(
-                color: AppColors.badge,
-                shape: BoxShape.circle,
-              ),
-              constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
-              child: Text(
-                '$count',
-                style: const TextStyle(
-                  fontSize: 9,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.badgeText,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ),
-      ],
     );
   }
 }

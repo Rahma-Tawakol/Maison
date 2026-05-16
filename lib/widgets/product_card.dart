@@ -19,6 +19,7 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      // Navigates to the detailed view when the card is tapped.
       onTap: () {
         Navigator.push(
           context,
@@ -38,15 +39,17 @@ class ProductCard extends StatelessWidget {
             BoxShadow(
               color: AppColors.primary.withOpacity(0.5),
               blurRadius: 6,
-              offset: Offset(0, 3),
+              offset: const Offset(0, 3),
             ),
           ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // --- IMAGE & OVERLAYS ---
             Stack(
               children: [
+                // Background for the image area.
                 Container(
                   height: 155,
                   decoration: BoxDecoration(
@@ -58,7 +61,7 @@ class ProductCard extends StatelessWidget {
                   ),
                 ),
 
-                // Product image – floats in the center of the background
+                // The actual product image.
                 ClipRRect(
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(AppRadius.md),
@@ -68,14 +71,13 @@ class ProductCard extends StatelessWidget {
                     height: 155,
                     width: double.infinity,
                     child: Padding(
-                      // Padding gives the "floating" appearance
                       padding: const EdgeInsets.all(8),
                       child: _ProductImage(imageUrl: product.thumbnailUrl),
                     ),
                   ),
                 ),
 
-                // Favorite button
+                // Floating Favorite Button.
                 Positioned(
                   top: AppSpacing.sm,
                   right: AppSpacing.sm,
@@ -107,16 +109,14 @@ class ProductCard extends StatelessWidget {
                   ),
                 ),
 
-                // Color dot indicators (bottom-left of image area)
+                // Preview of available color variants.
                 if (product.variants.length > 1)
                   Positioned(
                     bottom: AppSpacing.sm,
                     left: AppSpacing.sm + 3,
                     child: Row(
                       children: product.variants.take(4).map((v) {
-                        final color = Color(
-                          int.parse(v.colorHex.replaceFirst('#', '0xFF')),
-                        );
+                        final color = Color(v.colorValue);
                         return Container(
                           width: 8,
                           height: 8,
@@ -132,7 +132,7 @@ class ProductCard extends StatelessWidget {
               ],
             ),
 
-            // Product Info
+            // --- PRODUCT TEXT INFO ---
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.md,
@@ -186,18 +186,17 @@ class ProductCard extends StatelessWidget {
   }
 }
 
-// Image widget + placeholder
+// Helper widget for handling product images with error fallbacks.
 class _ProductImage extends StatelessWidget {
   final String imageUrl;
   const _ProductImage({required this.imageUrl});
 
   @override
   Widget build(BuildContext context) {
-    if (imageUrl.isEmpty) return _placeholder();
-
     return Image.network(
       imageUrl,
-      fit: BoxFit.contain, // contain keeps the full product visible
+      fit: BoxFit.contain,
+      errorBuilder: (context, error, stackTrace) => _placeholder(),
     );
   }
 

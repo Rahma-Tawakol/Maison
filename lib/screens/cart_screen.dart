@@ -19,7 +19,7 @@ class CartScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header
+            // --- HEADER ---
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
@@ -41,33 +41,10 @@ class CartScreen extends StatelessWidget {
 
             const Divider(color: AppColors.divider, height: 1),
 
-            // Cart Items
+            // --- CART ITEMS LIST ---
             Expanded(
               child: items.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.shopping_bag_outlined,
-                            size: 64,
-                            color: AppColors.textHint,
-                          ),
-                          const SizedBox(height: AppSpacing.md),
-                          Text(
-                            'Your cart is empty',
-                            style: AppTextStyles.headingSmall.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            'Browse the collection and add items.',
-                            style: AppTextStyles.bodyMedium,
-                          ),
-                        ],
-                      ),
-                    )
+                  ? _buildEmptyState() // UI displayed when the cart has no items.
                   : ListView.separated(
                       padding: const EdgeInsets.all(AppSpacing.lg),
                       itemCount: items.length,
@@ -90,7 +67,7 @@ class CartScreen extends StatelessWidget {
                           ),
                           child: Row(
                             children: [
-                              // Product thumbnail
+                              // Product image thumbnail.
                               ClipRRect(
                                 borderRadius:
                                     BorderRadius.circular(AppRadius.sm),
@@ -103,7 +80,7 @@ class CartScreen extends StatelessWidget {
                               ),
                               const SizedBox(width: AppSpacing.md),
 
-                              // Product name + price
+                              // Product name and price information.
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,11 +102,11 @@ class CartScreen extends StatelessWidget {
                                 ),
                               ),
 
-                              // Quantity controls
+                              // Quantity and removal controls.
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  // Remove button
+                                  // Trash/Remove button.
                                   GestureDetector(
                                     onTap: () => appState
                                         .removeFromCart(item.product.id),
@@ -140,7 +117,7 @@ class CartScreen extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(height: AppSpacing.lg),
-                                  // Quantity row
+                                  // Counter row (+ and -).
                                   Row(
                                     children: [
                                       _QuantityButton(
@@ -172,7 +149,7 @@ class CartScreen extends StatelessWidget {
                     ),
             ),
 
-            // Order Summary (Bottom bar)
+            // --- ORDER SUMMARY & CHECKOUT ---
             if (items.isNotEmpty)
               Container(
                 padding: const EdgeInsets.all(AppSpacing.lg),
@@ -201,6 +178,7 @@ class CartScreen extends StatelessWidget {
                     const SizedBox(height: AppSpacing.md),
                     GestureDetector(
                       onTap: () {
+                        // Mock checkout process.
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: const Text('Order placed!'),
@@ -236,9 +214,37 @@ class CartScreen extends StatelessWidget {
       ),
     );
   }
+
+  // Helper widget for the "Empty Cart" state.
+  Widget _buildEmptyState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(
+            Icons.shopping_bag_outlined,
+            size: 64,
+            color: AppColors.textHint,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            'Your cart is empty',
+            style: AppTextStyles.headingSmall.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            'Browse the collection and add items.',
+            style: AppTextStyles.bodyMedium,
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-// Helper widget for +/– buttons
+// Helper widget for quantity increment/decrement buttons.
 class _QuantityButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;

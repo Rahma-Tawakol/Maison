@@ -16,6 +16,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  // Controller for the search input field.
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -34,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header
+            // --- HEADER & SEARCH ---
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
@@ -45,7 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Greeting
+                  // Welcome text.
                   Text(
                     'Discover',
                     style: AppTextStyles.displayLarge,
@@ -56,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: AppSpacing.lg),
 
-                  // Search Bar
+                  // Search Bar input field.
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: AppSpacing.md),
@@ -66,6 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     child: TextField(
                       controller: _searchController,
+                      // Notifies AppState on every keystroke to update the filtered list.
                       onChanged: widget.appState.setSearch,
                       style: AppTextStyles.bodyLarge.copyWith(
                         color: AppColors.textPrimary,
@@ -79,6 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Icons.search_rounded,
                           color: AppColors.textSecondary.withOpacity(0.7),
                         ),
+                        // Clear button appears only when text is present.
                         suffixIcon: _searchController.text.isNotEmpty
                             ? GestureDetector(
                                 onTap: () {
@@ -106,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
 
-            // Category Filter Chips
+            // --- CATEGORY FILTER TABS ---
             SizedBox(
               height: 36,
               child: ListView.separated(
@@ -154,7 +157,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(height: AppSpacing.md),
 
-            // Results Count
+            // Results summary.
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
               child: Text(
@@ -165,33 +168,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
             const SizedBox(height: AppSpacing.sm),
 
-            // Product Grid
+            // --- PRODUCT GRID ---
             Expanded(
               child: widget.appState.filteredProducts.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.search_off_rounded,
-                            size: 56,
-                            color: AppColors.textHint,
-                          ),
-                          const SizedBox(height: AppSpacing.md),
-                          Text(
-                            'No results found',
-                            style: AppTextStyles.headingSmall.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            'Try a different keyword or category.',
-                            style: AppTextStyles.bodyMedium,
-                          ),
-                        ],
-                      ),
-                    )
+                  ? _buildEmptyState() // Fallback UI when no items match search/filter.
                   : GridView.builder(
                       padding: const EdgeInsets.fromLTRB(
                         AppSpacing.lg,
@@ -201,10 +181,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
+                        crossAxisCount: 2, // Two columns of products.
                         crossAxisSpacing: AppSpacing.md,
                         mainAxisSpacing: AppSpacing.md,
-                        childAspectRatio: 0.78,
+                        childAspectRatio: 0.78, // Adjusts height of the cards.
                       ),
                       itemCount: widget.appState.filteredProducts.length,
                       itemBuilder: (_, index) {
@@ -218,6 +198,34 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  // Helper widget for the "No results" screen.
+  Widget _buildEmptyState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(
+            Icons.search_off_rounded,
+            size: 56,
+            color: AppColors.textHint,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            'No results found',
+            style: AppTextStyles.headingSmall.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            'Try a different keyword or category.',
+            style: AppTextStyles.bodyMedium,
+          ),
+        ],
       ),
     );
   }

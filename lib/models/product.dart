@@ -1,18 +1,21 @@
+// Represents a specific color variant of a product.
+// Each variant has its own set of images and color metadata.
 class ProductVariant {
-  final String colorHex; // e.g. '#4A7C4E'
-  final String colorName; // e.g. 'Forest Green'
-  final List<String> images; // list of images for this color
+  final int colorValue;   // Hex color value (e.g., 0xFF4A7C4E).
+  final String colorName; // Human-readable color name (e.g., 'Forest Green').
+  final List<String> images; // List of image URLs specifically for this color.
 
   const ProductVariant({
-    required this.colorHex,
+    required this.colorValue,
     required this.colorName,
     required this.images,
   });
 
-  // First image in the list (used for card thumbnail)
+  // Returns the primary image for this variant.
   String get mainImage => images.isNotEmpty ? images.first : '';
 }
 
+// The Data model for a furniture item in the catalog.
 class Product {
   final String id;
   final String name;
@@ -22,10 +25,11 @@ class Product {
   final double rating;
   final int reviewCount;
 
-  // All color variants – each carries its own photos.
-  // The first variant is the default displayed color.
+  // A list of available color variations for this product.
+  // The first variant in the list is treated as the default.
   final List<ProductVariant> variants;
 
+  // Track if this item is in the user's wishlist.
   bool isFavorite;
 
   Product({
@@ -40,10 +44,11 @@ class Product {
     this.isFavorite = false,
   });
 
-  // Quick access – thumbnail shown on cards (first variant, first image)
+  // Getter for the main thumbnail shown on list/grid cards.
   String get thumbnailUrl =>
       variants.isNotEmpty ? variants.first.mainImage : '';
 
-  // All variants as a plain color-hex list (used for color picker)
-  List<String> get colorHexes => variants.map((v) => v.colorHex).toList();
+  // Returns a list of all hex color values available for this product.
+  List<int> get colors => variants.map((v) => v.colorValue).toList();
 }
+

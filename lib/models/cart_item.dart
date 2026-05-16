@@ -9,5 +9,6 @@ class CartItem {
     this.quantity = 1,
   });
 
+  // Calculates the subtotal for this specific item.
   double get totalPrice => product.price * quantity;
 }

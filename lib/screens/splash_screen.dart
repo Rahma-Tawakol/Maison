@@ -11,66 +11,36 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _fadeAnim; // 0.0 (invisible) → 1.0 (visible)
-  late Animation<double> _slideAnim; // slight upward drift
+class _SplashScreenState extends State<SplashScreen> {
+  // Controls the visibility and position of the logo/text.
+  bool _isVisible = false;
 
   @override
   void initState() {
     super.initState();
-
-    // Set up controller
-    _controller = AnimationController(
-      duration: const Duration(milliseconds: 1200),
-      vsync: this, // "vsync: this" hooks the animation to screen refresh
-    );
-
-    // Fade: starts invisible, ends fully visible
-    _fadeAnim = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.0, 0.7, curve: Curves.easeOut),
-        // Interval(0, 0.7) means: complete the fade in the first 70% of time
-      ),
-    );
-
-    // Slide: starts 28px below final position, drifts up to 0
-    _slideAnim = Tween<double>(begin: 28.0, end: 0.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.0, 0.8, curve: Curves.easeOut),
-      ),
-    );
-
-    // Start playing the animation
-    _controller.forward();
-
-    // Navigate away after animation + short pause
-    _controller.addStatusListener((status) {
-      if (status == AnimationStatus.completed) {
-        Future.delayed(const Duration(milliseconds: 900), () {
-          if (!mounted) return; // guard: widget may have been removed
-          Navigator.of(context).pushReplacement(
-            PageRouteBuilder(
-              pageBuilder: (_, __, ___) => widget.nextScreen,
-              // Crossfade transition into the main app
-              transitionsBuilder: (_, animation, __, child) {
-                return FadeTransition(opacity: animation, child: child);
-              },
-              transitionDuration: const Duration(milliseconds: 500),
-            ),
-          );
-        });
-      }
-    });
+    _startAnimation();
   }
 
-  @override
-  void dispose() {
-    _controller.dispose(); // dispose controllers to free memory
-    super.dispose();
+  Future<void> _startAnimation() async {
+    // A brief delay before starting the animation for a smoother user experience.
+    await Future.delayed(const Duration(milliseconds: 100));
+    if (!mounted) return;
+    setState(() => _isVisible = true);
+
+    // Displays the splash content for a set duration before navigating to the main app.
+    await Future.delayed(const Duration(milliseconds: 2500));
+    if (!mounted) return;
+
+    // Smooth transition into the next screen (e.g., MainNavigation).
+    Navigator.of(context).pushReplacement(
+      PageRouteBuilder(
+        pageBuilder: (_, __, ___) => widget.nextScreen,
+        transitionsBuilder: (_, animation, __, child) {
+          return FadeTransition(opacity: animation, child: child);
+        },
+        transitionDuration: const Duration(milliseconds: 600),
+      ),
+    );
   }
 
   @override
@@ -78,73 +48,72 @@ class _SplashScreenState extends State<SplashScreen>
     return Scaffold(
       backgroundColor: AppColors.splashBackground,
       body: Center(
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            return Opacity(
-              opacity: _fadeAnim.value,
-              child: Transform.translate(
-                // Shift widget down by slideAnim.value
-                offset: Offset(0, _slideAnim.value),
-                child: child,
-              ),
-            );
-          },
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Logo
-              Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: AppColors.splashDot.withOpacity(0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: const Center(
-                  child: Icon(
-                    Icons.home_outlined,
-                    color: AppColors.splashDot,
-                    size: 36,
+        // Provides the fade-in effect.
+        child: AnimatedOpacity(
+          opacity: _isVisible ? 1.0 : 0.0,
+          duration: const Duration(milliseconds: 1200),
+          curve: Curves.easeOut,
+          // Provides the slide-up effect using a transform.
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 1200),
+            curve: Curves.easeOut,
+            transform: Matrix4.translationValues(0, _isVisible ? 0 : 30, 0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Application Logo
+                Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    color: AppColors.splashDot.withOpacity(0.15),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Center(
+                    child: Icon(
+                      Icons.home_outlined,
+                      color: AppColors.splashDot,
+                      size: 36,
+                    ),
                   ),
                 ),
-              ),
 
-              const SizedBox(height: 28),
+                const SizedBox(height: 28),
 
-              // App name
-              const Text(
-                'MAISON',
-                style: TextStyle(
-                  fontSize: 38,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.splashTitle,
-                  letterSpacing: 10,
+                // App Title
+                const Text(
+                  'MAISON',
+                  style: TextStyle(
+                    fontSize: 38,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.splashTitle,
+                    letterSpacing: 10,
+                  ),
                 ),
-              ),
 
-              const SizedBox(height: 10),
+                const SizedBox(height: 10),
 
-              // Divider line
-              Container(
-                width: 40,
-                height: 1.5,
-                color: AppColors.splashDot,
-              ),
-
-              const SizedBox(height: 14),
-
-              // Slogan
-              const Text(
-                'Curated living, delivered.',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.splashSlogan,
-                  letterSpacing: 1.2,
+                // Divider
+                Container(
+                  width: 40,
+                  height: 1.5,
+                  color: AppColors.splashDot,
                 ),
-              ),
-            ],
+
+                const SizedBox(height: 14),
+
+                // Slogan
+                const Text(
+                  'Curated living, delivered.',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.splashSlogan,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -29,7 +29,7 @@ class AppTextStyles {
     fontSize: 15,
     fontWeight: FontWeight.w400,
     color: AppColors.textPrimary,
-    height: 1.5,
+    height: 1.5, // Added line height for readability.
   );
 
   static const TextStyle bodyMedium = TextStyle(
@@ -77,5 +77,5 @@ class AppRadius {
   static const double md = 12.0;
   static const double lg = 20.0;
   static const double xl = 28.0;
-  static const double full = 100.0;
+  static const double full = 100.0; // Perfect for circular buttons.
 }
